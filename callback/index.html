@@ -1,1 +1,9 @@
-<html><body><h2>Signed in. Copy the full address of this page and send it to Tesla bot.</h2></body></html>
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tesla sign-in</title>
+<style>body{font-family:-apple-system,sans-serif;background:#111;color:#eee;padding:24px}button{font-size:22px;padding:18px 28px;border-radius:12px;border:0;background:#3e6ae1;color:#fff;width:100%}code{word-break:break-all;display:block;margin:16px 0;color:#9cf}</style></head>
+<body><h2>Signed in to Tesla</h2><p>Tap the button, then paste into the secure field in your chat with Tesla bot.</p>
+<button id="b">Copy code</button><code id="c"></code>
+<script>
+var p=new URLSearchParams(location.search);var v=p.get('code')||('ERROR: '+(p.get('error')||'no code'));
+document.getElementById('c').textContent=v;
+document.getElementById('b').onclick=function(){navigator.clipboard.writeText(v).then(function(){document.getElementById('b').textContent='Copied!'})};
+</script></body></html>
